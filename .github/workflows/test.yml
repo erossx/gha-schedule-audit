@@ -1,0 +1,39 @@
+name: Test gha-schedule-audit
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.10'
+          - os: ubuntu-latest
+            python: '3.14'
+          - os: macos-latest
+            python: '3.14'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test the CLI
+        run: python -B -m unittest discover -s tests -v
+      - name: Check the release wrapper
+        run: |
+          python tools/package.py gha-schedule-audit.pyz
+          python gha-schedule-audit.pyz --version
+          code=0
+          python gha-schedule-audit.pyz --runs examples/runs.json \
+            --cron '0 * * * *' --from 2026-12-04T00:00:00Z \
+            --to 2026-12-04T03:00:00Z --as-of 2026-12-04T04:00:00Z \
+            || code=$?
+          test "$code" -eq 1

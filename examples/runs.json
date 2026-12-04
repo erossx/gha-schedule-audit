@@ -1,0 +1,29 @@
+{
+  "workflow_runs": [
+    {
+      "id": 103,
+      "workflow_id": 100,
+      "event": "schedule",
+      "created_at": "2026-12-04T02:12:00Z",
+      "run_started_at": "2026-12-04T02:12:30Z",
+      "run_attempt": 1
+    },
+    {
+      "id": 102,
+      "workflow_id": 100,
+      "event": "workflow_dispatch",
+      "created_at": "2026-12-04T01:02:00Z",
+      "run_started_at": "2026-12-04T01:02:30Z",
+      "run_attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 101,
+      "workflow_id": 100,
+      "event": "schedule",
+      "created_at": "2026-12-04T00:01:30Z",
+      "run_started_at": "2026-12-04T00:04:00Z",
+      "run_attempt": 1
+    }
+  ]
+}
